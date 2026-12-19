@@ -1,0 +1,13 @@
+diff --git a/src/main.c b/src/main.c
+index 5611b31..ef522e9 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -9,7 +9,7 @@
+ #include "tusb.h"
+ #include "serial.pio.h"
+ 
+-enum { SWS_TX = 0, SWS_RX = 1, TAG_RESET = 2, TAG_TX = 4, TAG_RX = 5 };
++enum { SWS_TX = 24, SWS_RX = 25, TAG_RESET = 20, TAG_TX = 4, TAG_RX = 5 };
+ enum { TX_SM = 0, RX_SM = 1, RING_SIZE = 32768, RING_MASK = RING_SIZE - 1 };
+ 
+ // Each ring has exactly one producer and one consumer, on different cores.

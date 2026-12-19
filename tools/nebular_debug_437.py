@@ -22,7 +22,7 @@ PROGRAMMER_COMMIT = "6a044d631763308db7dfca55a9e2ec87ba63513b"
 FIRMWARE_COMMIT = "bc0d0aa5f00a1f11add0038e2012f557b8419056"
 DEPENDENCIES = {
     "tools/speed/benchmark_readback.py": "db45b4242f76da6856c92551143c47394dd08b37416e712618718d1e4db247e0",
-    "tools/speed/flash_backend.py": "14e9eebbbc2191449bedf57b338fc44344d2fe06af1b2699457a7eed5c062101",
+    "tools/speed/flash_backend.py": "b1be13ef8c37d944f6ee4acc7fc62ceff63ac804a23ccffe110f26bf9712b5cf",
     "tools/speed/write_validation.py": "bcd4faba70930438e3b977354d1a4fd02fc825667feb28883c86b23dd1ee6139",
     "vendor/TLSR825xComFlasher.py": "2ea1b7c5266821e5d384a263daa7916bb4020fcdfb8f1ec0bed5842dcb94ca18",
 }
