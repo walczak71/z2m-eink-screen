@@ -1,14 +1,14 @@
-# Lokalne backupy tagów i zrzuty flash (zawierają UID/kalibrację konkretnego egzemplarza)
+# Local tag backups and flash dumps (contain per-unit UIDs and factory calibration)
 nebular-debug-*/
 nebular-debug-cache/
 
-# Środowisko Python
+# Python environment
 venv/
 __pycache__/
 *.py[cod]
 
-# Lokalne kopie robocze
+# Local scratch scripts
 tools/nebular_debug_437_backuponly.py
 
-# Pliki systemowe
+# OS files
 .DS_Store
