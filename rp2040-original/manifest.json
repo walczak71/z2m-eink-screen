@@ -1,0 +1,39 @@
+{
+  "firmware": "Hanshow PIO Readback + UART",
+  "version": "1.6",
+  "status": "Experimental; original-byte writes/reconnect and installer dry run verified on one 026255/eb6013 tag; full application installation untested",
+  "board": "waveshare_rp2040_zero",
+  "reset_enabled": true,
+  "pins": {
+    "sws_tx_via_1k": 0,
+    "sws_rx_direct": 1,
+    "tag_reset": 2,
+    "uart_tx_to_tag_rx": 4,
+    "uart_rx_from_tag_tx": 5
+  },
+  "sws_address_bytes": [
+    2,
+    3
+  ],
+  "default_sws_address_bytes": 3,
+  "uf2_sha256": "55a226a09190eaf8bae327b0671f9c1d1d261f7001a51e233e2f23a95c454a51",
+  "pico_sdk": "2.2.0",
+  "pico_sdk_commit": "a1438dff1d38bd9c65dbd693f0e5db4b9ae91779",
+  "tinyusb_commit": "86ad6e56c1700e85f1c5678607a762cfe3aa2f47",
+  "gcc_arm_none_eabi": "13.2.1",
+  "build_type": "Release",
+  "source_date_epoch": 1791158400,
+  "block_capacity": 4096,
+  "max_spi_flash_read_bytes": 16777216,
+  "browser_usb_interface": 4,
+  "usb_device_revision": "0x0106",
+  "host_defaults": {
+    "read_baud": 2000000,
+    "older_bridge_read_baud": 921600,
+    "write_validation_baud": 2000000,
+    "fallback_baud": 1500000,
+    "automatic_fallback": false,
+    "browser_baud": 2000000,
+    "older_bridge_browser_baud": 921600
+  }
+}

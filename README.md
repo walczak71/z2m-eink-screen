@@ -68,8 +68,10 @@ enum { SWS_TX = 24, SWS_RX = 25, TAG_RESET = 20, TAG_TX = 4, TAG_RX = 5 };
 | :--- | :--- |
 | [`tools/nebular_debug_437.py`](tools/nebular_debug_437.py) | CLI flasher z poprawionym hashem `flash_backend.py`, podwójnym backupem `512 KiB`, ochroną `>= 0x78000`, czyszczeniem NV i weryfikacją całego flasha |
 | [`tools/probe_437.py`](tools/probe_437.py) | Diagnostyka SWire tylko do odczytu |
-| [`rp2040-qtpy/hanshow_pio_bridge_qtpy.uf2`](rp2040-qtpy/hanshow_pio_bridge_qtpy.uf2) | Gotowy firmware programatora pod **Adafruit QT Py RP2040** (bridge v1.6, `ENABLE_TAG_RESET=ON`) |
-| [`rp2040-qtpy/qtpy-pins.patch`](rp2040-qtpy/qtpy-pins.patch) | Patch pinów dla `gerard780/hanshow-rp2040-programmer` |
+| [`rp2040-qtpy/hanshow_pio_bridge_qtpy.uf2`](rp2040-qtpy/hanshow_pio_bridge_qtpy.uf2) | **(Główny)** Gotowy firmware programatora pod **Adafruit QT Py RP2040** (bridge v1.6, `ENABLE_TAG_RESET=ON`) |
+| [`rp2040-qtpy/qtpy-pins.patch`](rp2040-qtpy/qtpy-pins.patch) | Patch pinów dla `gerard780/hanshow-rp2040-programmer` (wersja QT Py RP2040) |
+| [`rp2040-original/hanshow_pio_bridge.uf2`](rp2040-original/hanshow_pio_bridge.uf2) | *(Opcjonalny)* Oryginalny firmware programatora pod **Waveshare RP2040-Zero / Raspberry Pi Pico** (bridge v1.6, `ENABLE_TAG_RESET=ON`) |
+| [`rp2040-original/manifest.json`](rp2040-original/manifest.json) | Metadane i sumy kontrolne oryginalnego pliku `hanshow_pio_bridge.uf2` |
 | [`ZBee437.bin`](ZBee437.bin) | Firmware Zigbee 3.0 `v0.9.5` dla 437Q-N (`187444` B) |
 | [`z2m/zbee437.mjs`](z2m/zbee437.mjs) | Konwerter zewnętrzny dla **Zigbee2MQTT** |
 | [`ha/`](ha/) | Gotowe blueprinty do Home Assistanta (`dashboard`, `sensor`, `alert`, `nfc_tap`) |
@@ -92,8 +94,9 @@ enum { SWS_TX = 24, SWS_RX = 25, TAG_RESET = 20, TAG_TX = 4, TAG_RX = 5 };
 
 ---
 
-### Krok 1: Przygotowanie programatora Adafruit QT Py RP2040 (jednorazowo)
+### Krok 1: Przygotowanie programatora (jednorazowo)
 
+#### Opcja główna: **Adafruit QT Py RP2040** *(zmienione piny)*
 **Najprościej (gotowy plik `.uf2`):**
 1. Przytrzymaj przycisk **BOOT** na QT Py RP2040 i podłącz go do komputera po USB (zamontuje się dysk `RPI-RP2`).
 2. Skopiuj plik [`rp2040-qtpy/hanshow_pio_bridge_qtpy.uf2`](rp2040-qtpy/hanshow_pio_bridge_qtpy.uf2) na ten dysk.
@@ -113,11 +116,17 @@ cmake --build build-qtpy
 # wynik: build-qtpy/hanshow_pio_bridge.uf2
 ```
 
+#### Opcja dodatkowa: **Oryginalny Waveshare RP2040-Zero / Raspberry Pi Pico** *(standardowe piny)*
+Jeśli masz oryginalną płytkę RP2040-Zero (lub Pico) i chcesz użyć standardowego układu pinów (`GP0`, `GP1`, `GP2`):
+1. Przytrzymaj **BOOT** (lub **BOOTSEL**) na płytce i podłącz ją po USB (zamontuje się dysk `RPI-RP2`).
+2. Skopiuj gotowy oryginalny plik [`rp2040-original/hanshow_pio_bridge.uf2`](rp2040-original/hanshow_pio_bridge.uf2) (bridge `v1.6`, `reset_enabled: true`, SHA-256: `55a226a09190eaf8bae327b0671f9c1d1d261f7001a51e233e2f23a95c454a51`).
+3. Płytka zrestartuje się sama i zgłosi identycznie jako `Hanshow PIO Readback + UART` (`VID:PID = CAFE:4012`).
+
 ---
 
-### Krok 2: Podłączenie QT Py RP2040 do cenówki 437Q-N
+### Krok 2: Podłączenie programatora do cenówki 437Q-N
 
-Połączenia **dla naszej wersji ze zmienionymi pinami**:
+#### Opcja główna: **Adafruit QT Py RP2040** *(zmienione piny)*
 
 | QT Py RP2040 (pad / GPIO) | Połączenie | Pad na cenówce 437Q-N |
 | :--- | :--- | :--- |
@@ -138,7 +147,28 @@ TX  (GPIO20) -------------------  NRST
 GND          -------------------  GND
 ```
 
-*(Jeśli używasz oryginalnego RP2040-Zero / Pico z niezmienionym firmware: `GP0` → `1 kΩ` → `SWS`, `GP1` → `SWS`, `GP2` → `NRST`, `3V3` → `VCC`, `GND` → `GND`.)*
+#### Opcja dodatkowa: **Oryginalny Waveshare RP2040-Zero / Raspberry Pi Pico** *(standardowe piny)*
+
+| RP2040-Zero / Pico | Połączenie | Pad na cenówce 437Q-N |
+| :--- | :--- | :--- |
+| **`GP0` (`GPIO0`)** | przez **rezystor `1 kΩ`** | **`SWS`** |
+| **`GP1` (`GPIO1`)** | bezpośredni przewód | **`SWS`** (po stronie cenówki, za rezystorem) |
+| **`GP2` (`GPIO2`)** | bezpośredni przewód | **`NRST`** |
+| **`3V3`** (`3.3 V`) | bezpośredni przewód (nie `5 V`!) | **`VCC`** *(bateria odłączona!)* |
+| **`GND`** | bezpośredni przewód | **`GND`** |
+
+*(Opcjonalny UART: `GP4` = `TX` programatora → `RX` taga, `GP5` = `RX` programatora ← `TX` taga.)*
+
+```text
+RP2040-Zero / Pico                Hanshow 437Q-N
+GP0 (GPIO0)  ---[ 1 kΩ ]---+----  SWS
+GP1 (GPIO1)  --------------+
+GP2 (GPIO2)  -------------------  NRST
+3V3          -------------------  VCC  (bateria odłączona!)
+GND          -------------------  GND
+```
+
+> **Dalsze kroki (Krok 3–7) są identyczne dla obu płytek** — Python, `--list-ports`, backup i `--apply` działają dokładnie tak samo.
 
 ---
 
